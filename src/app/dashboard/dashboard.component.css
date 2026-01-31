@@ -1,0 +1,37 @@
+.dashboard-container {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  height: 90vh;
+}
+
+.cards-area {
+  flex: 1;
+}
+
+.bookmark {
+  cursor: pointer;
+  font-size: 22px;
+  color: #bbb;
+}
+
+.bookmark.active {
+  color: gold;
+}
+
+.phone-link {
+  color: #007bff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.phone-link:hover {
+  text-decoration: underline;
+}

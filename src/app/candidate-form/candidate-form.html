@@ -1,0 +1,156 @@
+<div class="form-container">
+  <div class="form-card">
+
+    <div class="form-header">
+      <h1 class="form-title">Candidate Application</h1>
+      <p class="form-subtitle">Apply now — Fill your details below</p>
+    </div>
+
+    <form [formGroup]="candidateForm" (ngSubmit)="submit()" class="candidate-form">
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name" class="form-label form-label-required">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Enter your full name"
+          class="form-input"
+        />
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email" class="form-label form-label-required">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="your.email@example.com"
+          class="form-input"
+        />
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone" class="form-label form-label-required">Phone Number</label>
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="+91 9876543210"
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-row">
+        <!-- Last CTC -->
+        <div class="form-group">
+          <label for="lastCtc" class="form-label">Last CTC</label>
+          <input
+            id="lastCtc"
+            type="text"
+            formControlName="lastCtc"
+            placeholder="e.g., 12,00,000"
+            class="form-input"
+          />
+        </div>
+
+        <!-- Expected CTC -->
+        <div class="form-group">
+          <label for="expectedCtc" class="form-label">Expected CTC</label>
+          <input
+            id="expectedCtc"
+            type="text"
+            formControlName="expectedCtc"
+            placeholder="e.g., 15,00,000"
+            class="form-input"
+          />
+        </div>
+      </div>
+<div class="form-group">
+        <label>Years of Experience</label>
+        <select class="form-input" formControlName="experience">
+          <option value="" disabled>Select experience</option>
+          <option value="Less than 1 year">Less than 1 year</option>
+          <option *ngFor="let exp of experienceOptions" [value]="exp">{{ exp }}</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <!-- Notice Period -->
+        <div class="form-group">
+          <label for="noticePeriod" class="form-label">Notice Period</label>
+          <input
+            id="noticePeriod"
+            type="text"
+            formControlName="noticePeriod"
+            placeholder="e.g., 30 days"
+            class="form-input"
+          />
+        </div>
+
+        <!-- Notice End Date -->
+        <div class="form-group">
+          <label for="noticeEndDate" class="form-label">Notice End Date</label>
+          <input
+            id="noticeEndDate"
+            type="date"
+            formControlName="noticeEndDate"
+            class="form-input"
+          />
+        </div>
+      </div>
+   <div class="form-group">
+  <label for="current_location" class="form-label">Current Location</label>
+  <input 
+    id="current_location"
+    type="text"
+    formControlName="current_location"
+    placeholder="Eg: Bangalore, Hyderabad, Pune"
+    class="form-input"
+    required
+  >
+</div>
+
+      <!-- Resume Upload -->
+      <div class="form-group">
+        <label class="form-label form-label-required">Resume / CV</label>
+
+        <div class="file-input-wrapper">
+          <label class="file-input-label" [class.has-file]="resumeFile" for="resume-upload">
+            <svg class="file-input-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+
+            <span>
+              {{ resumeFile ? resumeFile.name : "Click to upload or drag and drop" }}
+            </span>
+          </label>
+
+          <input
+            id="resume-upload"
+            type="file"
+            accept=".pdf,.doc,.docx"
+            (change)="onFileSelected($event)"
+            class="file-input-hidden"
+          />
+
+        </div>
+
+        <p class="form-helper-text">Formats allowed: PDF, DOC, DOCX (Max 5MB)</p>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="form-submit-btn"
+        [disabled]="candidateForm.invalid || !resumeFile || isSubmitting"
+      >
+        {{ isSubmitting ? "Submitting..." : "Submit Application" }}
+      </button>
+
+    </form>
+  </div>
+</div>
