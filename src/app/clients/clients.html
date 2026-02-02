@@ -1,0 +1,49 @@
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Mimio Recruit</a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" routerLink="/dashboard">Dashboard</a>
+      <a class="nav-link" routerLink="/clients">Clients</a>
+      <button class="btn btn-outline-light ms-2" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h2>Clients</h2>
+
+  <!-- Add Client Form -->
+  <form [formGroup]="clientForm" (ngSubmit)="addClient()">
+    <input type="text" formControlName="name" placeholder="Client Name">
+    <button type="submit">Add Client</button>
+  </form>
+
+  <hr>
+
+  <!-- Clients List -->
+  <ul>
+    <li *ngFor="let c of clients" (click)="openClient(c)">
+      {{ c.name }}
+    </li>
+  </ul>
+
+  <div *ngIf="selectedClient">
+    <h3>Assigned Candidates — {{ selectedClient.name }}</h3>
+
+    <ul>
+      <li *ngFor="let x of assignedCandidates">
+        {{ x.name }} — {{ x.email }}
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-3 mt-5">
+  <div class="container">
+    <p class="mb-0">&copy; 2026 Mimio Recruit. All rights reserved.</p>
+  </div>
+</footer>

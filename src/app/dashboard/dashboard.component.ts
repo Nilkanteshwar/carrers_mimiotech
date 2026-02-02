@@ -1,21 +1,26 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { supabase } from '../supabase.client';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent implements OnInit {
-  
+
   candidates: any[] = [];
   filteredCandidates: any[] = [];
   activeFilter: string = "all";
   selectedCandidate: any = null;
+  clients: any[] = [];
+  selectedClientId: any = null;
+  selectedClient: { [key: string]: any } = {};
+
 
   // NEW: Experience filter dropdown options
   experienceFilterOptions = [
@@ -50,7 +55,10 @@ export class DashboardComponent implements OnInit {
   selectedExperience: string = "All";
   selectedSort: string = "recent";
 
+  constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {}
+
   async ngOnInit() {
+    await this.loadClients();
     await this.loadCandidates();
   }
 
@@ -132,6 +140,66 @@ export class DashboardComponent implements OnInit {
       this.applyAllFilters();
     }
   }
+async loadClients() {
+  const { data, error } = await supabase
+    .from('clients')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error("Client Load Error:", error);
+  } else {
+    console.log("Loaded Clients:", data);
+    this.clients = data || [];
+  }
+}
+async assignCandidate(c: any) {
+  if (c.assigned_client_id) {
+    alert("This candidate is already assigned to a client!");
+    return;
+  }
+
+  const clientId = this.selectedClient[c.id];
+  if (!clientId) {
+    alert("Please select a client.");
+    return;
+  }
+
+  const { error } = await supabase
+    .from('candidates')
+    .update({ assigned_client_id: clientId })
+    .eq('id', c.id);
+
+  if (error) {
+    alert("Assignment failed: " + error.message);
+    return;
+  }
+
+  c.assigned_client_id = clientId; // update UI
+  alert("Candidate assigned successfully!");
+}
+
+
+async assignToClient(candidate: any) {
+  if (!this.selectedClientId) {
+    alert("Please select a client first!");
+    return;
+  }
+
+  const { error } = await supabase
+    .from('candidates')
+    .update({ client_id: this.selectedClientId })
+    .eq('id', candidate.id);
+
+  if (error) {
+    alert("Error assigning!");
+  } else {
+    alert("Assigned successfully!");
+    this.selectedClientId = null;
+    this.loadCandidates(); // refresh list
+  }
+}
+
 
   async updateStatus(c: any, status: number) {
     const { error } = await supabase
@@ -143,5 +211,12 @@ export class DashboardComponent implements OnInit {
       c.status = status;
       this.applyAllFilters();
     }
+  }
+
+  logout() {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('loggedIn');
+    }
+    this.router.navigate(['/login']);
   }
 }

@@ -1,12 +1,12 @@
-[debug] [2026-01-31T16:28:21.646Z] ----------------------------------------------------------------------
-[debug] [2026-01-31T16:28:21.648Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Client\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init hosting
-[debug] [2026-01-31T16:28:21.649Z] CLI Version:   15.5.1
-[debug] [2026-01-31T16:28:21.649Z] Platform:      win32
-[debug] [2026-01-31T16:28:21.649Z] Node Version:  v20.19.0
-[debug] [2026-01-31T16:28:21.649Z] Time:          Sat Jan 31 2026 21:58:21 GMT+0530 (India Standard Time)
-[debug] [2026-01-31T16:28:21.649Z] ----------------------------------------------------------------------
+[debug] [2026-02-02T06:03:37.948Z] ----------------------------------------------------------------------
+[debug] [2026-02-02T06:03:37.951Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Client\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-02-02T06:03:37.951Z] CLI Version:   15.5.1
+[debug] [2026-02-02T06:03:37.951Z] Platform:      win32
+[debug] [2026-02-02T06:03:37.951Z] Node Version:  v20.19.0
+[debug] [2026-02-02T06:03:37.951Z] Time:          Mon Feb 02 2026 11:33:37 GMT+0530 (India Standard Time)
+[debug] [2026-02-02T06:03:37.952Z] ----------------------------------------------------------------------
 [debug] 
-[debug] [2026-01-31T16:28:21.652Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-02-02T06:03:37.954Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
 [info] 
      ######## #### ########  ######## ########     ###     ######  ########
      ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
@@ -18,3 +18,9 @@ You're about to initialize a Firebase project in this directory:
 
   C:\Users\Client\Desktop\jjt angular\mimioRecruit
 
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[debug] [2026-02-02T06:03:40.937Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-02-02T06:03:40.938Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
